@@ -28,6 +28,7 @@
   "files.trimTrailingWhitespace": true,
   "terminal.integrated.env.linux": {
     "PYTHONPATH": "${workspaceFolder}",
+    "ADK_SUPPRESS_EXPERIMENTAL_FEATURE_WARNINGS": "1",
   },
   // ----------------------------
   // PYTHON
