@@ -22,9 +22,18 @@ FATURAS = [
 ]
 
 
-def listar_faturas(cliente_id: str) -> list[dict]:
-    """Retorna a lista de faturas de um cliente pelo ID"""
-    return [fatura for fatura in FATURAS if fatura["cliente_id"] == cliente_id]
+def listar_faturas(cliente_id: str) -> dict:
+    """Listar as faturas de um cliente específico
+
+    Args:
+        cliente_id (str): O ID único do cliente
+
+    Returns:
+        dict: Faturas encontradas para o cliente
+    """
+    return {
+        "faturas": [fatura for fatura in FATURAS if fatura["cliente_id"] == cliente_id]
+    }
 
 
 root_agent = Agent(
