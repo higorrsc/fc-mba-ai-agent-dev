@@ -90,35 +90,54 @@ def cancelar_assinatura(cliente_id: str, senha: str, tool_context: ToolContext) 
 
 consultor_faturas_subagent = Agent(
     name="consultor_faturas",
+    description=(
+        "Especialista em faturas, responsável por listar "
+        "as faturas de um cliente específico"
+    ),
     instruction="""
         Você é um consultor de faturas da Acme.
         Você é responsável por:
             - Listar as faturas de um cliente específico.
+        O usuário precisa fornecer o ID do cliente para que você possa
+        buscar as informações corretas.
         Seja cordial e direto.
     """,
     model="gemini-3.5-flash-lite",
     tools=[
         listar_faturas,
     ],
+    disallow_transfer_to_peers=True,
+    # disallow_transfer_to_parent=True,
 )
 
 consultor_assinaturas_subagent = Agent(
     name="consultor_assinaturas",
+    description=(
+        "Especialista em assinaturas, responsável por informar "
+        "ao cliente sobre sua assinatura"
+    ),
     instruction="""
         Você é um consultor de assinaturas da Acme.
         Você é responsável por:
             - Informar ao cliente sobre sua assinatura: plano, status e renovação.
+        O usuário precisa fornecer o ID do cliente para que você possa
+        buscar as informações corretas.
         Seja cordial e direto.
     """,
     model="gemini-3.5-flash-lite",
     tools=[
         cancelar_assinatura,
     ],
+    disallow_transfer_to_peers=True,
 )
 
 # coordenador
 root_agent = Agent(
     name="operador_conta",
+    description=(
+        "Coordenador responsável por ajudar o cliente a "
+        "gerenciar a conta, incluindo faturas e assinatura."
+    ),
     instruction="""
         Você é o atendente de conta interativo da Acme.
         Seja cordial e direto.
