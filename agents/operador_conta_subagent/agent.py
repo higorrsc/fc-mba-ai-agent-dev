@@ -94,6 +94,7 @@ consultor_faturas_subagent = Agent(
         Você é um consultor de faturas da Acme.
         Você é responsável por:
             - Listar as faturas de um cliente específico.
+        Seja cordial e direto.
     """,
     model="gemini-3.5-flash-lite",
     tools=[
@@ -107,10 +108,11 @@ consultor_assinaturas_subagent = Agent(
         Você é um consultor de assinaturas da Acme.
         Você é responsável por:
             - Informar ao cliente sobre sua assinatura: plano, status e renovação.
+        Seja cordial e direto.
     """,
     model="gemini-3.5-flash-lite",
     tools=[
-        listar_faturas,
+        cancelar_assinatura,
     ],
 )
 
@@ -119,8 +121,6 @@ root_agent = Agent(
     name="operador_conta",
     instruction="""
         Você é o atendente de conta interativo da Acme.
-        O usuário precisa fornecer o ID do cliente para que você possa buscar as
-        informações corretas.
         Seja cordial e direto.
     """,
     model="gemini-3.5-flash-lite",
