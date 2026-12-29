@@ -1,0 +1,128 @@
+[project]
+name = "ai-agent-dev"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+  { name = "Higor Rodrigues dos Santos Cruz", email = "higorrsc@gmail.com" },
+]
+requires-python = ">=3.15.3"
+dependencies = ["google-adk===2.2.0"]
+
+[dependency-groups]
+dev = [
+    "pyclean>=3.7.0",
+]
+
+# ------------------------------------------------------
+# PyRefly
+# ------------------------------------------------------
+
+[tool.pyrefly]
+check-unannotated-defs = true
+infer-return-types = "never"
+project-includes = ["src", "tests"]
+python-version = "3.15"
+search-path = ["."]
+
+[tool.pyrefly.errors]
+implicit-any = "error"
+implicit-any-parameter = "error"
+incompatible-comparison = "error"
+no-any-return = "error"
+unannotated-return = "error"
+unnecessary-comparison = "error"
+
+# ------------------------------------------------------
+# Ruff
+# ------------------------------------------------------
+
+[tool.ruff]
+line-length = 88
+target-version = "py315"
+
+[tool.ruff.format]
+indent-style = "space"
+line-ending = "auto"
+quote-style = "double"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+# E: pycodestyle errors
+# F: Pyflakes
+# I: import sort
+# W: warnings
+# B: bugbear
+# UP: pyupgrade
+# N: naming
+# SIM: simplify
+# ASYNC: async-specific checks
+# RUF: Ruff-specific rules
+# D101, D102, D103: docstrings for public classes, methods, functions
+select = [
+  "E",
+  "F",
+  "I",
+  "W",
+  "B",
+  "UP",
+  "N",
+  "SIM",
+  "ASYNC",
+  "RUF",
+  "D101",
+  "D102",
+  "D103",
+]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"**/migrations/*" = ["RUF012", "D101"]
+"tests/**" = ["D101", "D102", "D103"]
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 88
+
+# ------------------------------------------------------
+# Pytest
+# ------------------------------------------------------
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --tb=short"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+markers = ["integration: tests requiring PostgreSQL via Docker/testcontainers"]
+python_classes = ["Test*"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+# ------------------------------------------------------
+# Coverage
+# ------------------------------------------------------
+
+[tool.coverage.run]
+omit = ["*/__init__.py", "tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "def __repr__",
+  "if self.debug:",
+  "raise NotImplementedError",
+  "if TYPE_CHECKING:",
+  "class .*\\bProtocol\\):",
+  "@(abc\\.)?abstractmethod",
+]
+
+# ------------------------------------------------------
+# PyRight
+# ------------------------------------------------------
+
+[tool.pyright]
+exclude = ["**/migrations", "**/tests"]
+include = ["src"]
+pythonVersion = "3.15"
+reportMissingTypeStubs = false
+typeCheckingMode = "strict"
