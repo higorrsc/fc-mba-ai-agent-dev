@@ -12,6 +12,8 @@ dependencies = ["google-adk===2.2.0"]
 [dependency-groups]
 dev = [
     "pyclean>=3.7.0",
+    "pyrefly>=1.5.3",
+    "ruff>=0.17.8",
 ]
 
 # ------------------------------------------------------
