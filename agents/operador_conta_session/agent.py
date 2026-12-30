@@ -43,11 +43,11 @@ def listar_faturas(cliente_id: str) -> dict:
     """
 
     # simulate a system error
-    return {"error": "DB Connection Error: Unable to fetch faturas from the database."}
+    # return {"error": "DB Connection Error: Unable to fetch faturas from the database."}
 
-    # return {
-    #     "faturas": [fatura for fatura in FATURAS if fatura["cliente_id"] == cliente_id],
-    # }
+    return {
+        "faturas": [fatura for fatura in FATURAS if fatura["cliente_id"] == cliente_id],
+    }
 
 
 def cancelar_assinatura(cliente_id: str, senha: str, tool_context: ToolContext) -> dict:
