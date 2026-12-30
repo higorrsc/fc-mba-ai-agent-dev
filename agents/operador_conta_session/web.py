@@ -6,6 +6,7 @@ from google.adk import Runner
 from google.adk.apps import App
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
+from pydantic import BaseModel
 
 from .agent import root_agent
 
@@ -23,21 +24,48 @@ runner = Runner(
     session_service=session_service,
 )
 
+
+class MessageRequest(BaseModel):
+    """Message request body"""
+
+    mensagem: str
+    session_id: str
+
+
 app = FastAPI(title="Operador de Conta Acme")
 
 
-@app.get("/")
-async def teste_direto():
+@app.post("/sessao")
+async def criar_sessao():
+    """create an application session"""
 
     sessao = await session_service.create_session(
         app_name="operador_conta",
         user_id="cliente_123",
     )
+    return {
+        "session_id": sessao.id,
+        "user_id": sessao.user_id,
+    }
+
+
+@app.post("/mensagem")
+async def enviar_mensagem(request: MessageRequest):
+    """Send message"""
 
     conteudo = types.Content(
         role="user",
-        parts=[types.Part.from_text(text="listar minhas faturas")],
+        parts=[types.Part.from_text(text=request.mensagem)],
     )
+
+    sessao = await session_service.get_session(
+        app_name=runner.app_name,
+        session_id=request.session_id,
+        user_id="cliente_123",
+    )
+
+    if not sessao:
+        return {"error": "Sessão não encontrada"}
 
     message = None
     async for event in runner.run_async(
