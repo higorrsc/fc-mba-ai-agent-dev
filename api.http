@@ -1,21 +1,26 @@
-POST http://localhost:8000/sessao
+@baseUrl = http://localhost:8000
+
+# @name criarSessao
+POST {{baseUrl}}/sessao
 
 ###
 
-POST http://localhost:8000/mensagem
+@sessionId = {{criarSessao.response.body.$.session_id}}
+
+POST {{baseUrl}}/mensagem
 Content-Type: application/json
 
 {
     "mensagem": "liste minhas faturas",
-    "session_id": "d408354a-eef6-4594-a5a4-719d7a259002"
+    "session_id": "{{sessionId}}"
 }
 
 ###
 
-POST http://localhost:8000/mensagem
+POST {{baseUrl}}/mensagem
 Content-Type: application/json
 
 {
     "mensagem": "cliente_123",
-    "session_id": "d408354a-eef6-4594-a5a4-719d7a259002"
+    "session_id": "{{sessionId}}"
 }
