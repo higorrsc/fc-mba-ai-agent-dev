@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from google.adk import Runner
 from google.adk.apps import App
-from google.adk.sessions import InMemorySessionService
+from google.adk.sessions import DatabaseSessionService
 from google.genai import types
 from pydantic import BaseModel
 
@@ -12,7 +12,11 @@ from .agent import root_agent
 
 load_dotenv()
 
-session_service = InMemorySessionService()
+# session_service = InMemorySessionService()
+# session_service = SqliteSessionService(db_path="./operador_conta_session.db")
+session_service = DatabaseSessionService(
+    "postgresql+asyncpg://acme:acme@localhost:5433/acme"
+)
 
 adk_app = App(
     root_agent=root_agent,
