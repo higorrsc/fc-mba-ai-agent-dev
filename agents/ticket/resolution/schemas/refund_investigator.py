@@ -25,3 +25,11 @@ class RefundInvestigatorOutput(BaseModel):
     reasoning: str = Field(
         description="Justificativa curta da decisão, para o handoff humano se escalar."
     )
+
+
+class AutoRefundRequest(BaseModel):
+    """Model representing a auto refund request"""
+
+    refund_month: str = Field(description="Mês da fatura a estornar (YYYY-MM).")
+    refund_amount: float = Field(description="Valor total a estornar.")
+    refund_skus: str = Field(default="", description="SKUs das linhas a estornar.")
