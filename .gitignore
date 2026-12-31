@@ -229,3 +229,4 @@ __marimo__/
 
 # Agents DB
 operador*.db
+ticket*.db
