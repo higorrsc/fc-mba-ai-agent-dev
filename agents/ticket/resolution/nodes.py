@@ -1,0 +1,44 @@
+"""Workflow Nodes"""
+
+from google.adk import Context, Event
+from google.adk.events import EventActions
+from google.adk.workflow import node
+
+from constants import TicketCategory
+from database.repositories import get_ticket, update_ticket
+
+
+@node()
+async def triage_ticket_node(ctx: Context) -> Event:
+    """Node for ticket triage"""
+
+    ticket_id = ctx.state.get("ticket_id")
+    ticket = await get_ticket(ticket_id)
+    if not ticket:
+        return Event(message=f"Ticket {ticket_id} não encontrado")
+
+    classification = ticket.classification
+    if classification.category == TicketCategory.OUT_OF_SCOPE:
+        return Event(actions=EventActions(route="refuse"))
+
+
+@node
+async def refuse_ticket_node(ticket_id: str) -> None:
+    """Node called when refuse a ticket"""
+
+    ticket = await get_ticket(ticket_id)
+    if not ticket:
+        return Event(message=f"Ticket {ticket_id} não encontrado")
+
+    message = (
+        "Olá! Este canal é exclusivo para suporte da Acme Cloud (faturamento, "
+        "bugs, recursos e configuração da plataforma). Não identificamos um pedido "
+        "de suporte na sua mensagem. Se precisar de ajuda com a plataforma, "
+        "descreva o problema e abriremos um novo atendimento"
+    )
+    ticket.response = message
+    ticket.status = TicketCategory.RESOLVED
+
+    await update_ticket(ticket)
+
+    return Event(message=message)
