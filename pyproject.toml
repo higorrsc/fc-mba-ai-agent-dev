@@ -9,8 +9,7 @@ authors = [
 requires-python = ">=3.15.3"
 dependencies = [
   "asyncpg>=0.32.0",
-  "fastmcp>=4.2.0",
-  "google-adk[db]===2.2.0",
+  "google-adk[db,mcp]===2.2.0",
   "pydantic-settings>=2.16.4",
   "sqlalchemy[asyncio]>=2.1.10",
 ]

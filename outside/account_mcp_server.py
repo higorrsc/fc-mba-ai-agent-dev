@@ -1,6 +1,6 @@
 """MCP Server"""
 
-from fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP
 
 from config import get_settings
 
@@ -9,7 +9,13 @@ settings = get_settings()
 _HOST = settings.account_mcp_host
 _PORT = settings.account_mcp_port
 
-mcp = FastMCP(name="acme-account")
+mcp = FastMCP(
+    name="acme-account",
+    host=_HOST,
+    port=_PORT,
+    stateless_http=True,
+    json_response=True,
+)
 
 _TEAM: dict[str, list[str]] = {
     "C-201": ["ana@acme-customer.com"],
@@ -72,10 +78,4 @@ def add_team_member(customer_id: str, email: str) -> dict:
 
 
 if __name__ == "__main__":
-    mcp.run(
-        transport="streamable-http",
-        host=_HOST,
-        port=_PORT,
-        stateless_http=True,
-        json_response=True,
-    )
+    mcp.run(transport="streamable-http")
