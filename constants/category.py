@@ -14,4 +14,3 @@ class TicketCategory(StrEnum):
     UNDEFINED = "undefined"
     OUT_OF_SCOPE = "out_of_scope"
     SECURITY_INCIDENT = "security_incident"
-    RESOLVED = "resolved"
